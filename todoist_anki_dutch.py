@@ -148,12 +148,15 @@ class AnkiError(RuntimeError):
 class Anki:
     def __init__(self, url: str = ANKI_URL, key: str | None = ANKI_KEY):
         self.url, self.key = url, key
+        logging.debug("Anki.url = " + self.url)
         self.session = requests.Session()
 
     def invoke(self, action: str, **params):
         body = {"action": action, "version": 6, "params": params}
         if self.key:
             body["key"] = self.key
+        else:
+            logging.warning("Anki API key is not set. Set it with ANKI_API_KEY environment variable.")
         resp = self.session.post(self.url, json=body, timeout=60)
         resp.raise_for_status()
         out = resp.json()
@@ -388,6 +391,7 @@ def main() -> int:
 
     logging.basicConfig(level=logging.DEBUG,
                         format="%(asctime)s %(levelname)s %(message)s")
+    logging.debug("todoist_anki_dutch.py main(): Parsed arguments. Running arguments...")
 
     try:
         code, summary = run(args)
@@ -400,6 +404,9 @@ def main() -> int:
             notify("Todoist → Anki", summary or "run finished", priority=0)
         else:
             notify("Todoist → Anki: run had problems", summary, priority=1)
+    else:
+        if code != 0:
+            logging.error("Todoist --show-models returned code " + str(code) + ": " + summary)
 
     return code
 

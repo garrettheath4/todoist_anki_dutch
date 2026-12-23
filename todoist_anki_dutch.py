@@ -401,12 +401,15 @@ def main() -> int:
 
     if not args.show_models:
         if code == 0:
-            notify("Todoist → Anki", summary or "run finished", priority=0)
+            if summary == "added=0 skipped=0 review=0 failed=0":
+                notify("Dutch Todoist → Anki", summary or "run finished", priority=-2)
+            else:
+                notify("Dutch Todoist → Anki", summary or "run finished", priority=0)
         else:
-            notify("Todoist → Anki: run had problems", summary, priority=1)
+            notify("Dutch Todoist → Anki: run had problems", summary, priority=1)
     else:
         if code != 0:
-            logging.error("Todoist --show-models returned code " + str(code) + ": " + summary)
+            logging.error("todoist_anki_dutch.py --show-models returned code " + str(code) + ": " + summary)
 
     return code
 

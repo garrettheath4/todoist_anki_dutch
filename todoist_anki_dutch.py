@@ -57,19 +57,19 @@ MODELS = {
         "modelName": "Dutch Noun",
         "deckName": "Dutch::Nouns",
         "auto": True,
-        "fields": {"dutch": "Noun", "article": "Article", "english": "English"},
+        "fields": {"dutch": "Dutch", "article": "Article", "english": "English"},
     },
     "verb": {
         "modelName": "Dutch Verb",
         "deckName": "Dutch::Verbs",
         "auto": True,
-        "fields": {"dutch": "Infinitive", "english": "English"},
+        "fields": {"dutch": "Dutch", "english": "English"},
     },
     "vocab": {
         "modelName": "Dutch Vocabulary",
         "deckName": "Dutch::Vocabulary",
         "auto": True,
-        "fields": {"dutch": "DutchWord", "english": "EnglishWord"},
+        "fields": {"dutch": "Dutch", "english": "English"},
     },
     "grammar": {
         "modelName": "Dutch Grammar (Cloze)",

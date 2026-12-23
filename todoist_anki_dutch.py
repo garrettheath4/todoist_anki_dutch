@@ -166,7 +166,7 @@ class Anki:
 
 
 def already_added(anki: Anki, model_name: str, dutch: str, task_id: str) -> bool:
-    if anki.invoke("findNotes", query=f"tag:todoist-{task_id}"):
+    if anki.invoke("findNotes", query=f"tag:z-todoist-{task_id}"):
         return True
     escaped = dutch.replace('"', "")
     return bool(anki.invoke("findNotes", query=f'note:"{model_name}" "{escaped}"'))
@@ -340,7 +340,7 @@ def run(args) -> tuple[int, str]:
                     "modelName": spec["modelName"],
                     "fields": fields,
                     # todoist-review: blank fields still need filling in by hand
-                    "tags": ["todoist-auto", "todoist-review", f"todoist-{task.id}"],
+                    "tags": ["todoist-auto", "todoist-review", f"z-todoist-{task.id}"],
                     "options": {"allowDuplicate": False},
                 },
             )

@@ -339,7 +339,8 @@ def run(args) -> tuple[int, str]:
                     "deckName": spec["deckName"],
                     "modelName": spec["modelName"],
                     "fields": fields,
-                    "tags": ["todoist-auto", f"todoist-{task.id}"],
+                    # todoist-review: blank fields still need filling in by hand
+                    "tags": ["todoist-auto", "todoist-review", f"todoist-{task.id}"],
                     "options": {"allowDuplicate": False},
                 },
             )

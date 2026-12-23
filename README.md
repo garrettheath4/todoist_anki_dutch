@@ -33,6 +33,11 @@ Classification is deliberately dumb:
 A leading `de`/`het` is split off the Dutch side into the `Article` field for nouns.
 A task with no `=` (or an empty side) is flagged for review.
 
+Every note the script creates is tagged `todoist-review` in Anki, because some of its fields are
+left blank. Search `tag:todoist-review` in the Anki browser to find them, and remove the tag once
+a note is filled in. This is separate from the `anki-review` label, which marks Todoist tasks that
+were **not** added.
+
 ## 🧰 Requirements
 
 *   Python 3.11+

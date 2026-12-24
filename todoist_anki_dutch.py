@@ -402,10 +402,10 @@ def main() -> int:
 
     if not args.show_models:
         if code == 0:
-            if summary == "added=0 skipped=0 review=0 failed=0":
+            if summary.startswith("added=0 skipped=0 review=0 failed=0"):
                 notify("Dutch Todoist → Anki", summary or "run finished", priority=-2)
             else:
-                notify("Dutch Todoist → Anki", summary or "run finished", priority=0)
+                notify("Dutch Todoist → Anki", summary or "run finished", priority=-1)
         else:
             notify("Dutch Todoist → Anki: run had problems", summary, priority=1)
     else:
